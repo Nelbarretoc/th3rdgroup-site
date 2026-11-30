@@ -1,6 +1,6 @@
-# Publish the VPS-tested TH3RD appointment booking artifact without rebuilding it.
+# Publish the VPS-tested TH3RD homepage booking artifact without rebuilding it.
 # Manual dispatch only. No rebuild, DNS change or new saved credential.
-name: Publish verified TH3RD appointment booking
+name: Publish verified TH3RD homepage appointment booking
 
 on:
   workflow_dispatch:
@@ -28,7 +28,7 @@ jobs:
       - name: Check out the exact VPS-tested static artifact
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4, checked 2026-11-24
         with:
-          ref: 733f5f09188950ec872d3fca0796fa9055d50772
+          ref: f5618034782187238a82ec6ea0b8ca4dc763f235
           path: site
           persist-credentials: false
 
@@ -51,7 +51,7 @@ jobs:
           assert(!paths.some(p => p === '.github' || p.startsWith('.github/')),
             'Frozen payload unexpectedly contains workflow metadata');
           assert.equal(readFileSync(`${root}/deployment.txt`, 'utf8').trim(),
-            '469e8fccc1500ee41d703757b5060d73419bffa4');
+            'f66b37e9af803cbac7f6898832fa233f1302d557');
           assert.equal(readFileSync(`${root}/CNAME`, 'utf8').trim(), 'th3rdgroup.com');
           assert(paths.includes('index.html') && paths.includes('.nojekyll'));
           const payload = paths.filter(p => p !== 'deployment.txt');
@@ -61,7 +61,7 @@ jobs:
             digest.update(p).update('\0').update(readFileSync(`${root}/${p}`)).update('\0');
           }
           assert.equal(digest.digest('hex'),
-            'a9a36fa29cfeef2ea5a646b2c7464e7538d36b6e129718ee4d3075bdd9eac8e5');
+            '5c4a236b142e3828636d8f51d15106ada2dd3c8e7918677e255e7399c38ec358');
           console.log('PASS: 292 frozen files, application marker and domain match');
           NODE
 
