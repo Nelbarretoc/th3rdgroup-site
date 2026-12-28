@@ -1,6 +1,6 @@
-# Publish the VPS-tested TH3RD website release 3 artifact without rebuilding it.
+# Publish the VPS-tested TH3RD website release 3.1 artifact without rebuilding it.
 # Manual dispatch only. No rebuild, DNS change or new saved credential.
-name: Publish verified TH3RD website release 3
+name: Publish verified TH3RD website release 3.1
 
 on:
   workflow_dispatch:
@@ -28,7 +28,7 @@ jobs:
       - name: Check out the exact VPS-tested static artifact
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4, checked 2026-11-24
         with:
-          ref: b898c41053bc435b154965b95b7b7092de10d9a7
+          ref: 8d4a2e6160b8534c360dbef35e5e0f5f73c74296
           path: site
           persist-credentials: false
 
@@ -51,18 +51,18 @@ jobs:
           assert(!paths.some(p => p === '.github' || p.startsWith('.github/')),
             'Frozen payload unexpectedly contains workflow metadata');
           assert.equal(readFileSync(`${root}/deployment.txt`, 'utf8').trim(),
-            '3f2ab496ccc837dfb9dbb6103c496e1abb74cb42');
+            'bbd91d84acc5886a5edba5a59ebbfc4c2d647363');
           assert.equal(readFileSync(`${root}/CNAME`, 'utf8').trim(), 'th3rdgroup.com');
           assert(paths.includes('index.html') && paths.includes('.nojekyll'));
           const payload = paths.filter(p => p !== 'deployment.txt');
-          assert.equal(payload.length, 254);
+          assert.equal(payload.length, 258);
           const digest = createHash('sha256');
           for (const p of payload) {
             digest.update(p).update('\0').update(readFileSync(`${root}/${p}`)).update('\0');
           }
           assert.equal(digest.digest('hex'),
-            'fff21a3b7fe5f58d96e0bc810604daaa596a97db4b0fbb99084f6d3e54b6db5e');
-          console.log('PASS: 254 frozen files, application marker and domain match');
+            '1270017dee64705e07fde3033a9695f3d111ec178b17b8476ea2252997d2a056');
+          console.log('PASS: 258 frozen files, application marker and domain match');
           NODE
 
       - name: Read the existing Pages configuration
