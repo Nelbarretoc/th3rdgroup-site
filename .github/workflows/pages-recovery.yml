@@ -1,6 +1,6 @@
-# Publish the VPS-tested TH3RD website release 2 artifact without rebuilding it.
+# Publish the VPS-tested TH3RD website release 3 artifact without rebuilding it.
 # Manual dispatch only. No rebuild, DNS change or new saved credential.
-name: Publish verified TH3RD website release 2
+name: Publish verified TH3RD website release 3
 
 on:
   workflow_dispatch:
@@ -28,7 +28,7 @@ jobs:
       - name: Check out the exact VPS-tested static artifact
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4, checked 2026-11-24
         with:
-          ref: 6c47128edb273a854dd2c193562a799dccf1b47e
+          ref: b898c41053bc435b154965b95b7b7092de10d9a7
           path: site
           persist-credentials: false
 
@@ -51,18 +51,18 @@ jobs:
           assert(!paths.some(p => p === '.github' || p.startsWith('.github/')),
             'Frozen payload unexpectedly contains workflow metadata');
           assert.equal(readFileSync(`${root}/deployment.txt`, 'utf8').trim(),
-            'f2c53bbe82c19d7b3abc50e69f8ff2170ecd4b19');
+            '3f2ab496ccc837dfb9dbb6103c496e1abb74cb42');
           assert.equal(readFileSync(`${root}/CNAME`, 'utf8').trim(), 'th3rdgroup.com');
           assert(paths.includes('index.html') && paths.includes('.nojekyll'));
           const payload = paths.filter(p => p !== 'deployment.txt');
-          assert.equal(payload.length, 249);
+          assert.equal(payload.length, 254);
           const digest = createHash('sha256');
           for (const p of payload) {
             digest.update(p).update('\0').update(readFileSync(`${root}/${p}`)).update('\0');
           }
           assert.equal(digest.digest('hex'),
-            '8aae0fd644be44bb873964d8ccd4b466630278f1217b6e84423e13428742c7b1');
-          console.log('PASS: 249 frozen files, application marker and domain match');
+            'fff21a3b7fe5f58d96e0bc810604daaa596a97db4b0fbb99084f6d3e54b6db5e');
+          console.log('PASS: 254 frozen files, application marker and domain match');
           NODE
 
       - name: Read the existing Pages configuration
