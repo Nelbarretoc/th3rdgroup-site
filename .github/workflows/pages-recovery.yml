@@ -1,6 +1,6 @@
-# Publish the VPS-tested TH3RD website release 3.6.1.6.5.4.3.2.1 artifact without rebuilding it.
+# Publish the VPS-tested TH3RD website Website release 3.7: real product screens, DuckAI's old demo retired, plain words.6.1.6.5.4.3.2.1 artifact without rebuilding it.
 # Manual dispatch only. No rebuild, DNS change or new saved credential.
-name: Publish verified TH3RD website release 3.6.1.6.5.4.3.2.1
+name: Publish verified TH3RD website Website release 3.7: real product screens, DuckAI's old demo retired, plain words.6.1.6.5.4.3.2.1
 
 on:
   workflow_dispatch:
@@ -28,7 +28,7 @@ jobs:
       - name: Check out the exact VPS-tested static artifact
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4, checked 2026-11-24
         with:
-          ref: 5f58d3903d25241518c08cdaf5612f071fe95ed4
+          ref: 27591754b128bf65999c87acfe1124f6efd713f7
           path: site
           persist-credentials: false
 
@@ -51,18 +51,18 @@ jobs:
           assert(!paths.some(p => p === '.github' || p.startsWith('.github/')),
             'Frozen payload unexpectedly contains workflow metadata');
           assert.equal(readFileSync(`${root}/deployment.txt`, 'utf8').trim(),
-            '4921f951e02b7b12d1af68412c58714dc393100c');
+            'a63fa2484269f759ea4fb3577ac5ed4ca99644d9');
           assert.equal(readFileSync(`${root}/CNAME`, 'utf8').trim(), 'th3rdgroup.com');
           assert(paths.includes('index.html') && paths.includes('.nojekyll'));
           const payload = paths.filter(p => p !== 'deployment.txt');
-          assert.equal(payload.length, 268);
+          assert.equal(payload.length, 300);
           const digest = createHash('sha256');
           for (const p of payload) {
             digest.update(p).update('\0').update(readFileSync(`${root}/${p}`)).update('\0');
           }
           assert.equal(digest.digest('hex'),
-            '9dcfbcc412d5d88b35a375f7898d7c574f13616cbba29a199cf4e05f2bdb5560');
-          console.log('PASS: 268 frozen files, application marker and domain match');
+            'c0b8902ad4a171f28eb9a9c912f694b8bf47a4370b3d36b40477b5b89ebc6eaa');
+          console.log('PASS: 300 frozen files, application marker and domain match');
           NODE
 
       - name: Read the existing Pages configuration
