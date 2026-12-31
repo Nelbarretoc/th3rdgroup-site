@@ -1,6 +1,6 @@
-# Publish the VPS-tested TH3RD website Website release 3.7: real product screens, DuckAI's old demo retired, plain words.6.1.6.5.4.3.2.1 artifact without rebuilding it.
+# Publish the VPS-tested TH3RD website release 3.7 (real product screens, DuckAI old demo retired, plain words) artifact without rebuilding it.
 # Manual dispatch only. No rebuild, DNS change or new saved credential.
-name: Publish verified TH3RD website Website release 3.7: real product screens, DuckAI's old demo retired, plain words.6.1.6.5.4.3.2.1
+name: Publish verified TH3RD website release 3.7
 
 on:
   workflow_dispatch:
