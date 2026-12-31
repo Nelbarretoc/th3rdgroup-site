@@ -1,6 +1,6 @@
-# Publish the VPS-tested TH3RD website Website release 3.8 - Agenda and Compass real screens.7 (real product screens, DuckAI old demo retired, plain words) artifact without rebuilding it.
+# Publish the VPS-tested TH3RD website Website release 3.9 - AGENDA by TH3RD GROUP and new share pictures artifact without rebuilding it.
 # Manual dispatch only. No rebuild, DNS change or new saved credential.
-name: Publish verified TH3RD website Website release 3.8 - Agenda and Compass real screens.7
+name: Publish verified TH3RD website Website release 3.9 - AGENDA by TH3RD GROUP and new share pictures
 
 on:
   workflow_dispatch:
