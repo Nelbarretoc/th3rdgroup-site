@@ -1,6 +1,6 @@
-# Publish the VPS-tested TH3RD website Website release 3.11 - Compass new design 6c1e1559 artifact without rebuilding it.
+# Publish the VPS-tested TH3RD website Website release 3.12 - AI page headings and arrow icons artifact without rebuilding it.
 # Manual dispatch only. No rebuild, DNS change or new saved credential.
-name: Publish verified TH3RD website Website release 3.11 - Compass new design 6c1e1559
+name: Publish verified TH3RD website Website release 3.12 - AI page headings and arrow icons
 
 on:
   workflow_dispatch:
