@@ -28,7 +28,7 @@ jobs:
       - name: Check out the exact VPS-tested static artifact
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4, checked 2026-11-24
         with:
-          ref: 029f8319a1c5c187eb81250f67a1ecebb038ed38
+          ref: 9bd00b9cb92a374c1e57eb0005ce2875316b1ad4
           path: site
           persist-credentials: false
 
@@ -51,18 +51,18 @@ jobs:
           assert(!paths.some(p => p === '.github' || p.startsWith('.github/')),
             'Frozen payload unexpectedly contains workflow metadata');
           assert.equal(readFileSync(`${root}/deployment.txt`, 'utf8').trim(),
-            'b0b4ab9eaeb16f4accc769f68655fdc1fc21c5ec');
+            '52ae42edef59b449266f1b301c3957ce7acef91f');
           assert.equal(readFileSync(`${root}/CNAME`, 'utf8').trim(), 'th3rdgroup.com');
           assert(paths.includes('index.html') && paths.includes('.nojekyll'));
           const payload = paths.filter(p => p !== 'deployment.txt');
-          assert.equal(payload.length, 323);
+          assert.equal(payload.length, 335);
           const digest = createHash('sha256');
           for (const p of payload) {
             digest.update(p).update('\0').update(readFileSync(`${root}/${p}`)).update('\0');
           }
           assert.equal(digest.digest('hex'),
-            '548b26997cfa92926a90674f7a3a60c2331e3be205278c146342c85d56112c78');
-          console.log('PASS: 323 frozen files, application marker and domain match');
+            'dc62e51d66878172e944af246187a69c4a76918694ed309cde926bb8e07bc49c');
+          console.log('PASS: 335 frozen files, application marker and domain match');
           NODE
 
       - name: Read the existing Pages configuration
