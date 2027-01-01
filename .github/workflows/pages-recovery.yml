@@ -1,6 +1,6 @@
-# Publish the VPS-tested TH3RD website Website release 3.12 - AI page headings and arrow icons artifact without rebuilding it.
+# Publish the VPS-tested TH3RD website Website release 3.13 - DuckAI new dashboard artifact without rebuilding it.
 # Manual dispatch only. No rebuild, DNS change or new saved credential.
-name: Publish verified TH3RD website Website release 3.12 - AI page headings and arrow icons
+name: Publish verified TH3RD website Website release 3.13 - DuckAI new dashboard
 
 on:
   workflow_dispatch:
